@@ -25,8 +25,6 @@ export default class Game extends Phaser.Scene {
         const fontStyle = { font: '40px Arial', fill: '#FFCC00', stroke: '#333', strokeThickness: 5 };
         this.textScore = this.add.text(10, 10, 'Score: 0', fontStyle);
         
-        // --- LA LÍNEA MÁS IMPORTANTE ---
-        // Ahora verificamos explícitamente cuál es el dulce antes de destruirlo.
         this.physics.add.collider(this.candyGroup, this.floor, (object1, object2) => {
             if (object1.texture.key === 'candy') {
                 object1.destroy();
